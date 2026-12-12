@@ -1,0 +1,3208 @@
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #ffffff;
+    color: #111;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =================================
+   FIRST PAGE - NAVBAR
+================================= */
+
+.navbar {
+    width: 100%;
+    height: 53px;
+
+    background: #030303;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    align-items: center;
+
+    padding: 0 7.3%;
+
+    position: relative;
+    z-index: 10;
+
+    color: white;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.explore {
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.explore span {
+    margin-left: 5px;
+}
+
+.search-box input {
+    width: 134px;
+    height: 22px;
+
+    background: #050505;
+    border: 1px solid #555;
+
+    padding: 5px;
+
+    color: white;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: #aaa;
+    font-size: 11px;
+}
+
+
+/* NASA LOGO */
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img {
+    width: 37px;
+    height: 37px;
+    object-fit: contain;
+}
+
+
+/* RIGHT NAVIGATION */
+
+.nav-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-right a {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-right a span {
+    font-size: 15px;
+}
+
+.nav-right small {
+    font-size: 8px;
+    border: 1px solid red;
+    padding: 1px 3px;
+}
+
+
+/* MOBILE MENU */
+
+#menu-toggle {
+    display: none;
+}
+
+.menu-icon,
+.mobile-links {
+    display: none;
+}
+
+
+/* =================================
+   FIRST PAGE - HERO SECTION
+================================= */
+
+.hero {
+    width: 100%;
+
+    height: 428px;
+    min-height: calc(100vh - 53px);
+    max-height: 760px;
+
+    position: relative;
+    overflow: hidden;
+
+    background-image: url("https://images-assets.nasa.gov/image/KSC-20260731-PH-AJN01_0025/KSC-20260731-PH-AJN01_0025~large.jpg?w=1536&h=1024&fit=crop&crop=faces%2Cfocalpoint");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* DARK OVERLAY */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.83),
+            rgba(0,0,0,0.61),
+            rgba(0,0,0,0.23),
+            rgba(0,0,0,0.12)
+        ),
+
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,0.58),
+            transparent
+        );
+}
+
+
+/* HERO CONTENT */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    padding-left: 7.8%;
+    padding-top: 96px;
+
+    width: min(620px, 57vw);
+
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: clamp(34px, 3.55vw, 49px);
+
+    font-weight: 800;
+    letter-spacing: -1.7px;
+
+    margin-bottom: 8px;
+}
+
+.hero-content p {
+    max-width: 430px;
+
+    font-size: 10px;
+    line-height: 1.78;
+
+    font-weight: 500;
+
+    margin-bottom: 12px;
+
+    color: #f3f3f3;
+}
+
+
+/* REPORT BUTTON */
+
+.report-btn {
+    display: inline-block;
+
+    background: #d93636;
+
+    padding: 7px 13px 8px;
+
+    border-radius: 2px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    color: white;
+
+    transition: 0.3s;
+}
+
+.report-btn:hover {
+    background: #a91e1e;
+}
+
+
+/* =================================
+   IMPACT CARDS
+================================= */
+
+.impact-links {
+    position: absolute;
+
+    left: 7.8%;
+    bottom: 0;
+
+    width: min(705px, 63vw);
+    min-height: 82px;
+
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1fr;
+
+    border-top: 1px solid rgba(255,255,255,0.25);
+
+    z-index: 2;
+}
+
+.impact-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 11px;
+
+    padding: 13px 20px 13px 0;
+
+    border-right: 1px solid rgba(255,255,255,0.15);
+
+    color: white;
+}
+
+.impact-card + .impact-card {
+    padding-left: 25px;
+}
+
+.impact-card:last-child {
+    border-right: none;
+}
+
+.small-heading {
+    font-size: 7px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.impact-card h4 {
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.arrow {
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #e43c3c;
+
+    font-size: 8px;
+
+    margin-left: 2px;
+}
+
+
+/* =================================
+   HERO CONTROLS
+================================= */
+
+.controls {
+    position: absolute;
+
+    right: 20px;
+    bottom: 25px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    z-index: 2;
+}
+
+.globe,
+.pause {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #050505;
+
+    color: white;
+
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.globe {
+    border: 2px solid white;
+
+    background: rgba(0,0,0,0.35);
+
+    font-size: 25px;
+}
+
+
+/* =================================
+   SECOND PAGE - FEATURED NEWS
+================================= */
+
+.featured-news {
+    width: 100%;
+
+    min-height: 249px;
+
+    background: #ffffff;
+    color: #111;
+
+    padding: 16px 12px 14px;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.news-container {
+    width: 100%;
+    max-width: 434px;
+
+    margin: 0 auto;
+}
+
+
+/* NEWS HEADER */
+
+.news-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 19px;
+}
+
+.news-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+
+    letter-spacing: -0.25px;
+}
+
+.recent-link {
+    display: flex;
+    align-items: center;
+
+    gap: 3px;
+
+    font-size: 7px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.recent-link span {
+    color: #e33b3b;
+    font-size: 8px;
+}
+
+
+/* =================================
+   NEWS GRID
+================================= */
+
+.news-grid {
+    display: grid;
+
+    grid-template-columns: 2.05fr 1fr 1fr;
+
+    gap: 4px;
+
+    height: 134px;
+}
+
+
+/* COMMON NEWS CARD */
+
+.news-card {
+    position: relative;
+
+    display: block;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+
+    background: #111;
+
+    color: white;
+}
+
+.news-card img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.35s ease;
+}
+
+.news-card:hover img {
+    transform: scale(1.05);
+}
+
+
+/* IMAGE OVERLAY */
+
+.news-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.13) 0%,
+        rgba(0,0,0,0.08) 35%,
+        rgba(0,0,0,0.86) 100%
+    );
+}
+
+
+/* CARD CONTENT */
+
+.news-card-content {
+    position: absolute;
+    inset: 0;
+
+    padding: 8px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.news-category {
+    font-size: 5px;
+
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: white;
+}
+
+.news-card-text {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.read-time {
+    font-size: 5px;
+
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.news-card-text h3 {
+    font-size: 7px;
+
+    line-height: 1.12;
+    font-weight: 700;
+}
+
+
+/* LARGE CARD */
+
+.large-card {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.large-card .news-card-content {
+    padding: 9px;
+}
+
+.large-card .news-card-text h3 {
+    font-size: 8px;
+}
+
+
+/* MIDDLE CARD */
+
+.middle-card {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.middle-card .news-card-content {
+    padding: 7px;
+}
+
+.middle-card .news-card-text h3 {
+    font-size: 7px;
+}
+
+
+/* RIGHT NEWS CARDS */
+
+.right-news {
+    grid-column: 3;
+    grid-row: 1;
+
+    display: grid;
+
+    grid-template-rows: 1fr 1fr;
+
+    gap: 4px;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* SMALL CARDS */
+
+.small-card .news-card-content {
+    padding: 6px;
+}
+
+.small-card .news-category {
+    font-size: 4px;
+    letter-spacing: 0.7px;
+}
+
+.small-card .news-card-text {
+    gap: 2px;
+}
+
+.small-card .read-time {
+    font-size: 4px;
+    letter-spacing: 0.7px;
+}
+
+.small-card .news-card-text h3 {
+    font-size: 6px;
+    line-height: 1.08;
+}
+
+
+/* =================================
+   BOTTOM NEWS ARTICLES
+================================= */
+
+.bottom-news {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+.bottom-news-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 6px;
+
+    min-width: 0;
+
+    color: #111;
+}
+
+
+/* CIRCULAR IMAGES */
+
+.bottom-news-item img {
+    width: 27px;
+    height: 27px;
+
+    min-width: 27px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* ARTICLE CONTENT */
+
+.bottom-news-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    min-width: 0;
+}
+
+.bottom-read {
+    font-size: 4px;
+
+    font-weight: 700;
+    letter-spacing: 0.7px;
+
+    white-space: nowrap;
+}
+
+.bottom-news-content h4 {
+    font-size: 5px;
+
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.news-date {
+    font-size: 4px;
+
+    letter-spacing: 0.7px;
+
+    color: #777;
+
+    white-space: nowrap;
+}
+
+.bottom-category {
+    font-size: 4px;
+
+    letter-spacing: 0.7px;
+
+    color: #777;
+}
+
+
+/* NEWS HOVER */
+
+.bottom-news-item:hover h4 {
+    color: #d83232;
+}
+
+.recent-link:hover {
+    color: #d83232;
+}
+
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 24px;
+    }
+
+    .nav-right {
+        gap: 13px;
+    }
+
+    .nav-right a {
+        font-size: 10px;
+    }
+
+    .hero-content {
+        width: 68vw;
+    }
+
+    .impact-links {
+        width: 75vw;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 640px) {
+
+    /* NAVBAR */
+
+    .navbar {
+        height: 58px;
+
+        padding: 0 18px;
+    }
+
+    .nav-right,
+    .explore,
+    .search-box {
+        display: none;
+    }
+
+    .menu-icon {
+        display: block;
+
+        font-size: 23px;
+
+        cursor: pointer;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .navbar::after {
+        content: "NASA+";
+
+        justify-self: end;
+
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+
+    /* MOBILE MENU */
+
+    .mobile-links {
+        position: absolute;
+
+        top: 58px;
+        left: 0;
+
+        width: 100%;
+
+        background: #080808;
+
+        padding: 20px;
+
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+    .mobile-links a {
+        font-size: 13px;
+        font-weight: 700;
+        color: white;
+    }
+
+    #menu-toggle:checked ~ .mobile-links {
+        display: flex;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        height: calc(100svh - 58px);
+
+        min-height: 620px;
+
+        background-position: 56% center;
+    }
+
+    .overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0,0,0,0.76),
+                rgba(0,0,0,0.32)
+            ),
+
+            linear-gradient(
+                0deg,
+                rgba(0,0,0,0.8),
+                transparent 58%
+            );
+    }
+
+    .hero-content {
+        width: 100%;
+
+        padding: 94px 24px 0;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(36px, 10vw, 48px);
+
+        letter-spacing: -1.4px;
+    }
+
+    .hero-content p {
+        max-width: 440px;
+
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .report-btn {
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+
+    /* MOBILE IMPACT CARDS */
+
+    .impact-links {
+        left: 24px;
+        right: 24px;
+
+        width: auto;
+
+        grid-template-columns: 1fr;
+
+        bottom: 62px;
+
+        min-height: 0;
+    }
+
+    .impact-card,
+    .impact-card + .impact-card {
+        min-height: 58px;
+
+        padding: 10px 4px;
+
+        border-right: none;
+
+        border-bottom: 1px solid rgba(255,255,255,0.22);
+
+        gap: 6px;
+    }
+
+    .impact-card:last-child {
+        border-bottom: none;
+    }
+
+    .impact-card h4 {
+        font-size: 11px;
+    }
+
+    .controls {
+        right: 17px;
+        bottom: 14px;
+    }
+
+    .globe,
+    .pause {
+        width: 30px;
+        height: 30px;
+
+        font-size: 18px;
+    }
+
+
+    /* SECOND PAGE MOBILE */
+
+    .featured-news {
+        padding: 22px 16px;
+    }
+
+    .news-header {
+        margin-bottom: 16px;
+    }
+
+    .news-header h2 {
+        font-size: 20px;
+    }
+
+    .recent-link {
+        font-size: 9px;
+    }
+
+    .news-grid {
+        height: auto;
+
+        grid-template-columns: 1.35fr 1fr;
+
+        grid-template-rows: 190px 112px;
+
+        gap: 7px;
+    }
+
+    .large-card {
+        grid-column: 1 / 3;
+        grid-row: 1;
+    }
+
+    .middle-card {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .right-news {
+        grid-column: 2;
+        grid-row: 2;
+
+        gap: 7px;
+    }
+
+    .news-category {
+        font-size: 7px;
+    }
+
+    .news-card-text h3,
+    .middle-card .news-card-text h3 {
+        font-size: 11px;
+    }
+
+    .read-time {
+        font-size: 7px;
+    }
+
+    .small-card .news-card-text h3 {
+        font-size: 7px;
+    }
+
+
+    /* BOTTOM NEWS MOBILE */
+
+    .bottom-news {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 16px 12px;
+
+        margin-top: 17px;
+    }
+
+    .bottom-news-item img {
+        width: 40px;
+        height: 40px;
+
+        min-width: 40px;
+    }
+
+    .bottom-read,
+    .news-date,
+    .bottom-category {
+        font-size: 6px;
+    }
+
+    .bottom-news-content h4 {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+    .hero-content {
+        padding-top: 65px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 11px;
+    }
+
+    .impact-links {
+        bottom: 58px;
+    }
+
+    .news-header h2 {
+        font-size: 18px;
+    }
+
+    .news-grid {
+        grid-template-rows: 170px 105px;
+    }
+
+    .bottom-news {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =====================================
+   NASA THIRD PAGE - COSMOS HERO
+===================================== */
+
+.nasa-cosmos-hero {
+    width: 100%;
+    min-height: 434px;
+
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.05)
+        ),
+        url("https://www.nasa.gov/wp-content/uploads/2026/12/lmc-full.jpg?resize=1536,864");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    color: #ffffff;
+}
+
+
+/* TEXT CONTENT */
+
+.nasa-cosmos-content {
+    width: 100%;
+    max-width: 632px;
+    margin: 0 auto;
+    padding: 20px;
+    transform: translateY(-5px);
+}
+
+
+/* MAIN HEADING */
+
+.nasa-cosmos-content h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.2;
+
+    color: #ffffff;
+    margin: 0 0 17px;
+}
+
+
+/* DESCRIPTION */
+
+.nasa-cosmos-content p {
+    max-width: 330px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.55;
+
+    color: #ffffff;
+    margin: 0 0 15px;
+}
+
+
+/* EXPLORE LINK */
+
+.nasa-cosmos-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+
+/* RED CIRCULAR ARROW */
+
+.nasa-red-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+    background: #ed3939;
+
+    font-size: 8px;
+    color: #ffffff;
+}
+
+
+/* HOVER EFFECT */
+
+.nasa-cosmos-link:hover {
+    color: #dddddd;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .nasa-cosmos-hero {
+        min-height: 380px;
+        background-position: center;
+    }
+
+    .nasa-cosmos-content {
+        max-width: 560px;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    .nasa-cosmos-hero {
+        min-height: 350px;
+        background-position: center;
+        padding: 25px 0;
+    }
+
+    .nasa-cosmos-content {
+        padding: 25px;
+        transform: none;
+    }
+
+    .nasa-cosmos-content h1 {
+        font-size: 23px;
+        margin-bottom: 14px;
+    }
+
+    .nasa-cosmos-content p {
+        font-size: 11px;
+        max-width: 330px;
+        line-height: 1.6;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media screen and (max-width: 380px) {
+
+    .nasa-cosmos-hero {
+        min-height: 320px;
+    }
+
+    .nasa-cosmos-content h1 {
+        font-size: 21px;
+    }
+
+}
+
+/* =========================================
+   NASA FOURTH PAGE - UNIVERSE
+========================================= */
+
+.nasa-universe-page {
+    width: 100%;
+    min-height: 374px;
+    background-color: #17161b;
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    padding: 26px 20px 40px;
+}
+
+
+/* MAIN CONTAINER */
+
+.nasa-universe-container {
+    max-width: 650px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.nasa-universe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 32px;
+}
+
+
+.nasa-universe-header h2 {
+    font-size: 20px;
+    font-weight: 750;
+    color: #ffffff;
+
+    margin: 0;
+}
+
+
+/* DISCOVER MORE LINK */
+
+.nasa-universe-discover {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.nasa-universe-discover span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+    background-color: #ed3939;
+
+    color: #ffffff;
+    font-size: 8px;
+}
+
+
+/* =========================================
+   UNIVERSE IMAGE GRID
+========================================= */
+
+.nasa-universe-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+
+/* INDIVIDUAL CARD */
+
+.nasa-universe-card {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    height: 232px;
+
+    overflow: hidden;
+    background-color: #080808;
+
+    text-decoration: none;
+    color: #ffffff;
+}
+
+
+/* CARD IMAGES */
+
+.nasa-universe-card img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* IMAGE HOVER */
+
+.nasa-universe-card:hover img {
+    transform: scale(1.06);
+}
+
+
+/* DARK IMAGE OVERLAY */
+
+.nasa-universe-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.02) 45%,
+        rgba(0, 0, 0, 0.75) 100%
+    );
+}
+
+
+/* =========================================
+   CARD TITLES
+========================================= */
+
+.nasa-universe-card h3 {
+    position: absolute;
+
+    bottom: 25px;
+    left: 12px;
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 750;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    white-space: nowrap;
+}
+
+
+/* RED ARROW */
+
+.nasa-universe-card h3 span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    background-color: #ed3939;
+
+    color: #ffffff;
+    font-size: 9px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .nasa-universe-container {
+        max-width: 620px;
+    }
+
+    .nasa-universe-card {
+        height: 200px;
+    }
+
+    .nasa-universe-card h3 {
+        font-size: 12px;
+        left: 8px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .nasa-universe-page {
+        padding: 25px 16px 35px;
+        min-height: auto;
+    }
+
+    .nasa-universe-header {
+        margin-bottom: 22px;
+    }
+
+    .nasa-universe-header h2 {
+        font-size: 18px;
+    }
+
+    .nasa-universe-discover {
+        font-size: 10px;
+    }
+
+    .nasa-universe-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .nasa-universe-card {
+        height: 210px;
+    }
+
+    .nasa-universe-card h3 {
+        font-size: 13px;
+        bottom: 16px;
+        left: 10px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .nasa-universe-header h2 {
+        font-size: 16px;
+    }
+
+    .nasa-universe-card {
+        height: 175px;
+    }
+
+    .nasa-universe-card h3 {
+        font-size: 11px;
+        left: 7px;
+    }
+
+}
+
+/* =========================================
+   NASA FIFTH PAGE - IMAGE OF THE DAY
+========================================= */
+
+.nasa-image-day {
+    width: 100%;
+    background: #ffffff;
+    color: #111111;
+    padding: 30px 20px 45px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.nasa-image-container {
+    max-width: 655px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   TOP FEATURED IMAGE SECTION
+========================================= */
+
+.nasa-image-feature {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+
+/* LEFT CONTENT */
+
+.nasa-image-text {
+    padding-top: 5px;
+}
+
+.nasa-today-label {
+    display: block;
+    font-size: 6px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #555555;
+    margin-bottom: 7px;
+}
+
+.nasa-image-text h1 {
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.2;
+    margin: 0;
+    color: #111111;
+}
+
+
+/* DESCRIPTION */
+
+.nasa-image-description {
+    margin-top: 35px;
+}
+
+.nasa-image-description h3 {
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 750;
+    margin: 0 0 8px;
+    color: #111111;
+}
+
+.nasa-image-description p {
+    font-size: 9px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: #333333;
+    margin: 0 0 9px;
+}
+
+
+/* ARCHIVE LINK */
+
+.nasa-archive-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    font-size: 9px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #111111;
+}
+
+.nasa-archive-link span,
+.nasa-full-image-link span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+    background: #e83b3b;
+    color: white;
+    font-size: 8px;
+}
+
+
+/* =========================================
+   MAIN IMAGE
+========================================= */
+
+.nasa-main-image-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.nasa-main-image {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+
+/* DOWNLOAD ICON */
+
+.nasa-image-download {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    width: 16px;
+    height: 16px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background: #1769e8;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* FULL IMAGE LINK */
+
+.nasa-full-image-link {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+
+    margin-top: 5px;
+
+    text-decoration: none;
+    color: #111111;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   MORE NASA IMAGES
+========================================= */
+
+.nasa-more-images {
+    margin-top: 38px;
+}
+
+.nasa-more-images > h2 {
+    font-size: 20px;
+    font-weight: 750;
+    margin: 0 0 34px 3px;
+    color: #111111;
+}
+
+
+/* GALLERY GRID */
+
+.nasa-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+}
+
+
+/* GALLERY CARD */
+
+.nasa-gallery-card {
+    display: block;
+    min-width: 0;
+
+    text-decoration: none;
+    color: #111111;
+}
+
+
+/* GALLERY IMAGES */
+
+.nasa-gallery-image {
+    width: 100%;
+    height: 103px;
+    overflow: hidden;
+    background: #111111;
+}
+
+.nasa-gallery-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.nasa-gallery-card:hover img {
+    transform: scale(1.05);
+}
+
+
+/* GALLERY TITLES */
+
+.nasa-gallery-card h3 {
+    font-size: 9px;
+    line-height: 1.25;
+    font-weight: 750;
+
+    margin: 8px 0 7px;
+    color: #111111;
+}
+
+
+/* IMAGE COUNT */
+
+.nasa-gallery-count {
+    display: block;
+
+    font-size: 7px;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    color: #777777;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .nasa-image-container {
+        max-width: 620px;
+    }
+
+    .nasa-image-feature {
+        grid-template-columns: 200px 1fr;
+        gap: 15px;
+    }
+
+    .nasa-main-image {
+        height: 250px;
+    }
+
+    .nasa-gallery-image {
+        height: 100px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .nasa-image-day {
+        padding: 25px 16px 35px;
+    }
+
+    .nasa-image-feature {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .nasa-image-text {
+        padding-top: 0;
+    }
+
+    .nasa-image-text h1 {
+        font-size: 25px;
+    }
+
+    .nasa-image-description {
+        margin-top: 22px;
+    }
+
+    .nasa-image-description h3 {
+        font-size: 14px;
+    }
+
+    .nasa-image-description p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .nasa-archive-link {
+        font-size: 11px;
+    }
+
+    .nasa-main-image {
+        height: auto;
+        aspect-ratio: 3 / 2;
+    }
+
+    .nasa-more-images {
+        margin-top: 35px;
+    }
+
+    .nasa-more-images > h2 {
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    .nasa-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .nasa-gallery-image {
+        height: 190px;
+    }
+
+    .nasa-gallery-card h3 {
+        font-size: 12px;
+    }
+
+    .nasa-gallery-count {
+        font-size: 8px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .nasa-image-text h1 {
+        font-size: 22px;
+    }
+
+    .nasa-main-image {
+        aspect-ratio: 3 / 2;
+    }
+
+    .nasa-gallery-image {
+        height: 160px;
+    }
+
+}
+
+/* =========================================
+   NASA SIXTH PAGE - INBOX SECTION
+========================================= */
+
+.nasa-inbox-page {
+    width: 100%;
+    min-height: 321px;
+
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.02)
+        ),
+        url("https://www.nasa.gov/wp-content/uploads/2023/01/webb-tarantula-neb.png?resize=1536,1199");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* MAIN CONTAINER */
+
+.nasa-inbox-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+/* TEXT CONTENT */
+
+.nasa-inbox-content {
+    width: 275px;
+    color: #ffffff;
+}
+
+
+/* MAIN HEADING */
+
+.nasa-inbox-content h1 {
+    font-size: 27px;
+    font-weight: 750;
+    line-height: 1.12;
+
+    color: #ffffff;
+
+    margin: 0 0 24px;
+}
+
+
+/* DESCRIPTION */
+
+.nasa-inbox-content p {
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    color: #ffffff;
+
+    margin: 0 0 18px;
+}
+
+
+/* PRIVACY POLICY */
+
+.nasa-inbox-content p a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: 700;
+    margin-left: 3px;
+}
+
+
+/* SIGN UP LINK */
+
+.nasa-signup-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+
+/* RED ARROW */
+
+.nasa-signup-link span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+    background: #ed3939;
+
+    color: #ffffff;
+    font-size: 8px;
+}
+
+
+/* HOVER EFFECT */
+
+.nasa-signup-link:hover {
+    color: #dddddd;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .nasa-inbox-page {
+        min-height: 300px;
+        background-position: center;
+    }
+
+    .nasa-inbox-container {
+        max-width: 580px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .nasa-inbox-page {
+        min-height: 340px;
+
+        background-position: center;
+        background-size: cover;
+    }
+
+    .nasa-inbox-container {
+        padding: 25px;
+    }
+
+    .nasa-inbox-content {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .nasa-inbox-content h1 {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .nasa-inbox-content p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .nasa-inbox-page {
+        min-height: 320px;
+    }
+
+    .nasa-inbox-content h1 {
+        font-size: 23px;
+    }
+
+}
+
+/* =========================================
+   NASA SEVENTH PAGE - DRAGONFLY
+========================================= */
+
+.nasa-dragonfly-page {
+    width: 100%;
+    min-height: 274px;
+
+    background-color: #f5f5f5;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111111;
+
+    padding: 30px 20px 42px;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* MAIN CONTAINER */
+
+.nasa-dragonfly-container {
+    width: 100%;
+    max-width: 630px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 38px;
+    align-items: start;
+}
+
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.nasa-dragonfly-content {
+    padding-top: 9px;
+}
+
+
+.nasa-dragonfly-label {
+    display: block;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    margin-bottom: 17px;
+
+    color: #111111;
+}
+
+
+.nasa-dragonfly-content h1 {
+    font-size: 24px;
+    font-weight: 750;
+
+    line-height: 1.2;
+
+    margin: 0 0 17px;
+
+    color: #111111;
+}
+
+
+.nasa-dragonfly-content p {
+    font-size: 9px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: #333333;
+
+    margin: 0 0 8px;
+}
+
+
+/* JOIN MISSION LINK */
+
+.nasa-dragonfly-link {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 5px;
+
+    font-size: 11px;
+    font-weight: 750;
+
+    color: #111111;
+    text-decoration: none;
+}
+
+
+.nasa-dragonfly-link span {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+
+    background-color: #ed3939;
+
+    color: #ffffff;
+    font-size: 8px;
+}
+
+
+/* =========================================
+   VIDEO SECTION
+========================================= */
+
+.nasa-dragonfly-video-section {
+    width: 100%;
+}
+
+
+.nasa-dragonfly-video-wrapper {
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background-color: #111111;
+}
+
+
+.nasa-dragonfly-video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    background-color: #111111;
+}
+
+
+/* =========================================
+   VIDEO CAPTION
+========================================= */
+
+.nasa-dragonfly-caption {
+    margin-top: 9px;
+}
+
+
+.nasa-dragonfly-caption p {
+    font-size: 7px;
+    line-height: 1.4;
+
+    color: #777777;
+
+    margin: 0 0 4px;
+}
+
+
+.nasa-dragonfly-caption span {
+    display: block;
+
+    font-size: 8px;
+    font-weight: 700;
+
+    color: #111111;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .nasa-dragonfly-container {
+        max-width: 620px;
+        gap: 25px;
+    }
+
+    .nasa-dragonfly-content h1 {
+        font-size: 21px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .nasa-dragonfly-page {
+        padding: 30px 18px;
+    }
+
+    .nasa-dragonfly-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .nasa-dragonfly-content {
+        padding-top: 0;
+    }
+
+    .nasa-dragonfly-label {
+        font-size: 11px;
+        margin-bottom: 12px;
+    }
+
+    .nasa-dragonfly-content h1 {
+        font-size: 25px;
+        margin-bottom: 15px;
+    }
+
+    .nasa-dragonfly-content p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .nasa-dragonfly-link {
+        font-size: 12px;
+    }
+
+    .nasa-dragonfly-caption p {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .nasa-dragonfly-content h1 {
+        font-size: 22px;
+    }
+
+    .nasa-dragonfly-page {
+        padding: 25px 15px;
+    }
+
+}
+
+/* =========================================
+   NASA EIGHTH PAGE - MORE TOPICS
+========================================= */
+
+.nasa-more-topics {
+    width: 100%;
+    background-color: #ffffff;
+
+    padding: 25px 20px 40px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111111;
+}
+
+
+/* MAIN CONTAINER */
+
+.nasa-topics-container {
+    width: 100%;
+    max-width: 435px;
+
+    margin: 0 auto;
+}
+
+
+/* SECTION HEADING */
+
+.nasa-topics-container > h2 {
+    font-size: 13px;
+    font-weight: 750;
+
+    color: #111111;
+
+    margin: 0 0 23px;
+}
+
+
+/* =========================================
+   TOPICS GRID
+========================================= */
+
+.nasa-topics-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 13px 7px;
+}
+
+
+/* INDIVIDUAL IMAGE CARD */
+
+.nasa-topic-card {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 150px;
+
+    overflow: hidden;
+
+    background-color: #111111;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+
+/* CARD IMAGE */
+
+.nasa-topic-card img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* IMAGE HOVER */
+
+.nasa-topic-card:hover img {
+    transform: scale(1.06);
+}
+
+
+/* DARK GRADIENT OVERLAY */
+
+.nasa-topic-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.02) 40%,
+        rgba(0, 0, 0, 0.75) 100%
+    );
+}
+
+
+/* =========================================
+   CARD TEXT
+========================================= */
+
+.nasa-topic-card h3 {
+    position: absolute;
+
+    bottom: 12px;
+    left: 7px;
+    right: 5px;
+
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    font-size: 9px;
+    font-weight: 750;
+    line-height: 1.15;
+
+    color: #ffffff;
+}
+
+
+/* RED CIRCULAR ARROW */
+
+.nasa-topic-card h3 span {
+    flex-shrink: 0;
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background-color: #ed3939;
+
+    color: #ffffff;
+
+    font-size: 7px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .nasa-topics-container {
+        max-width: 600px;
+    }
+
+    .nasa-topics-grid {
+        gap: 12px 9px;
+    }
+
+    .nasa-topic-card {
+        height: 165px;
+    }
+
+    .nasa-topic-card h3 {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .nasa-more-topics {
+        padding: 25px 16px 35px;
+    }
+
+    .nasa-topics-container > h2 {
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+
+    .nasa-topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .nasa-topic-card {
+        height: 190px;
+    }
+
+    .nasa-topic-card h3 {
+        font-size: 12px;
+        bottom: 12px;
+        left: 9px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .nasa-topic-card {
+        height: 160px;
+    }
+
+    .nasa-topic-card h3 {
+        font-size: 10px;
+    }
+
+}
+
+/* =========================================
+   FIX SEVENTH AND EIGHTH PAGE ALIGNMENT
+========================================= */
+
+/* Apply consistent box sizing */
+.nasa-dragonfly-page,
+.nasa-more-topics {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nasa-dragonfly-page *,
+.nasa-more-topics * {
+    box-sizing: border-box;
+}
+
+
+/* SEVENTH PAGE */
+
+.nasa-dragonfly-page {
+    width: 100%;
+    min-height: 274px;
+    padding: 30px 20px 42px;
+}
+
+.nasa-dragonfly-container {
+    width: 100%;
+    max-width: 630px;
+    margin: 0 auto;
+}
+
+
+/* EIGHTH PAGE */
+
+.nasa-more-topics {
+    width: 100%;
+    min-height: 274px;
+    padding: 25px 20px 40px;
+}
+
+.nasa-topics-container {
+    width: 100%;
+    max-width: 630px;
+    margin: 0 auto;
+}
+
+
+/* EIGHTH PAGE GRID */
+
+.nasa-topics-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px 9px;
+}
+
+.nasa-topic-card {
+    width: 100%;
+    height: 150px;
+    min-width: 0;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .nasa-dragonfly-container,
+    .nasa-topics-container {
+        max-width: 620px;
+    }
+
+    .nasa-topics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .nasa-dragonfly-page,
+    .nasa-more-topics {
+        width: 100%;
+        padding: 25px 16px 35px;
+        min-height: auto;
+    }
+
+    .nasa-dragonfly-container,
+    .nasa-topics-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .nasa-topics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .nasa-topic-card {
+        height: 190px;
+    }
+
+}
+
+/* =========================================
+   NASA FOOTER SECTION
+========================================= */
+
+.nasa-footer {
+    width: 100%;
+    background: #000000;
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    padding: 35px 20px 25px;
+
+    box-sizing: border-box;
+}
+
+.nasa-footer *,
+.nasa-footer *::before,
+.nasa-footer *::after {
+    box-sizing: border-box;
+}
+
+
+/* MAIN CONTAINER */
+
+.nasa-footer-container {
+    max-width: 934px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   TOP FOOTER
+========================================= */
+
+.nasa-footer-top {
+    display: grid;
+
+    grid-template-columns: 2.2fr 0.8fr 0.9fr 1.1fr 1.2fr;
+
+    gap: 35px;
+
+    padding-bottom: 24px;
+}
+
+
+/* BRAND SECTION */
+
+.nasa-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.nasa-footer-logo {
+    width: 43px;
+    height: 43px;
+
+    object-fit: contain;
+
+    margin-bottom: 28px;
+}
+
+.nasa-footer-brand h2 {
+    font-size: 15px;
+    line-height: 1.3;
+
+    font-weight: 700;
+
+    margin: 0 0 14px;
+
+    color: #ffffff;
+}
+
+.nasa-footer-brand p {
+    font-size: 10px;
+    line-height: 1.5;
+
+    color: #bdbdbd;
+
+    margin: 0 0 14px;
+    max-width: 240px;
+}
+
+.nasa-footer-brand > a {
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    margin-bottom: 12px;
+}
+
+.nasa-footer-brand > a:hover,
+.nasa-footer-links a:hover,
+.nasa-footer-social > a:hover,
+.nasa-footer-legal a:hover {
+    text-decoration: underline;
+}
+
+
+/* JOIN US */
+
+.nasa-footer-brand .nasa-footer-join {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.nasa-footer-join span {
+    width: 13px;
+    height: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ed3939;
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 9px;
+}
+
+
+/* =========================================
+   NAVIGATION COLUMNS
+========================================= */
+
+.nasa-footer-links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 11px;
+
+    padding-top: 59px;
+}
+
+.nasa-footer-links a {
+    font-size: 10px;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+
+/* NASA LIVE */
+
+.nasa-live-link span {
+    font-size: 7px;
+
+    border: 1px solid #ed3939;
+
+    padding: 1px 3px;
+
+    color: #ffffff;
+
+    margin-left: 2px;
+}
+
+
+/* =========================================
+   SOCIAL MEDIA SECTION
+========================================= */
+
+.nasa-footer-social {
+    padding-top: 63px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 13px;
+}
+
+.nasa-footer-social h3 {
+    font-size: 11px;
+    font-weight: 700;
+
+    color: #a8a8a8;
+
+    margin: 0;
+}
+
+.nasa-social-icons {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.nasa-social-icons a {
+    width: 21px;
+    height: 21px;
+
+    border-radius: 50%;
+
+    background: #242424;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.nasa-social-icons a:hover {
+    background: #555555;
+}
+
+.nasa-footer-social > a {
+    font-size: 10px;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.nasa-footer-divider {
+    width: 100%;
+    height: 1px;
+
+    background: #444444;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   BOTTOM FOOTER
+========================================= */
+
+.nasa-footer-bottom {
+    display: flex;
+    flex-direction: column;
+
+    gap: 23px;
+}
+
+
+/* LEGAL LINKS */
+
+.nasa-footer-legal {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 12px 20px;
+}
+
+.nasa-footer-legal a {
+    color: #bdbdbd;
+
+    text-decoration: none;
+
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* LAST UPDATED INFORMATION */
+
+.nasa-footer-info {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px 25px;
+}
+
+.nasa-footer-info span {
+    color: #999999;
+
+    font-size: 10px;
+}
+
+.nasa-footer-info strong {
+    color: #bdbdbd;
+
+    font-weight: 500;
+
+    margin-left: 3px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .nasa-footer-top {
+        grid-template-columns: 1.5fr 1fr 1fr;
+
+        gap: 25px;
+    }
+
+    .nasa-footer-links,
+    .nasa-footer-social {
+        padding-top: 10px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .nasa-footer {
+        padding: 30px 20px;
+    }
+
+    .nasa-footer-top {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 25px 15px;
+    }
+
+    .nasa-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .nasa-footer-logo {
+        margin-bottom: 15px;
+    }
+
+    .nasa-footer-brand h2 {
+        font-size: 17px;
+    }
+
+    .nasa-footer-brand p {
+        font-size: 12px;
+        max-width: 300px;
+    }
+
+    .nasa-footer-links {
+        padding-top: 0;
+        gap: 13px;
+    }
+
+    .nasa-footer-links a {
+        font-size: 11px;
+    }
+
+    .nasa-footer-social {
+        padding-top: 0;
+        gap: 13px;
+    }
+
+    .nasa-footer-social > a {
+        font-size: 11px;
+    }
+
+    .nasa-footer-divider {
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .nasa-footer-legal {
+        gap: 13px 16px;
+    }
+
+    .nasa-footer-legal a {
+        font-size: 10px;
+    }
+
+    .nasa-footer-info {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media screen and (max-width: 380px) {
+
+    .nasa-footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nasa-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .nasa-footer-info span {
+        font-size: 9px;
+    }
+
+}
+
+/* =========================================
+   NASA DOTTED HOVER EFFECT
+========================================= */
+
+.nasa-footer-links a,
+.nasa-footer-brand > a,
+.nasa-footer-social > a,
+.nasa-footer-legal a {
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* DOTTED UNDERLINE */
+.nasa-footer-links a:hover,
+.nasa-footer-brand > a:hover,
+.nasa-footer-social > a:hover,
+.nasa-footer-legal a:hover {
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: #ffffff;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+/* KEEP JOIN US ARROW ANIMATION */
+.nasa-footer-brand .nasa-footer-join:hover {
+    text-decoration: none;
+}
+/* NAVBAR TEXT AND ARROW ALIGNMENT */
+
+.navbar a,
+.navbar button,
+.navbar .dropdown {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* Dropdown arrows */
+.navbar i,
+.navbar .arrow,
+.navbar .dropdown-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 10px;
+    line-height: 1;
+
+    position: relative;
+    top: 0;
+}
+
+/* Keep navbar text aligned */
+.navbar a,
+.navbar button {
+    line-height: 1.2;
+    vertical-align: middle;
+}
+
+/* =====================================
+   NAVBAR ALIGNMENT FIX
+===================================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LEFT NAVIGATION */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* EXPLORE */
+.nav-left .explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* RIGHT NAVIGATION */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-right > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    line-height: 1;
+    text-decoration: none;
+}
+
+/* ALL DROPDOWN ARROWS */
+.navbar .explore span,
+.nav-right > a > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 13px;
+    line-height: 1;
+
+    position: relative;
+    top: -1px;
+}
+
+/* =====================================
+   NASA+ LIVE BADGE
+===================================== */
+
+.nav-right > a small {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1;
+
+    padding: 3px 5px;
+
+    border: 1px solid #ed3939;
+    color: #ffffff;
+
+    transition: background 0.3s ease,
+                color 0.3s ease;
+}
+
+/* DOTTED HOVER EFFECT ON NASA+ LIVE */
+.nav-right > a:last-child:hover {
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: #ffffff;
+    text-underline-offset: 5px;
+}
+
+/* LIVE BADGE HOVER */
+.nav-right > a:last-child:hover small {
+    background: #ed3939;
+    color: #ffffff;
+}
+
+/* SMOOTH HOVER */
+.nav-right > a,
+.nav-left .explore {
+    transition: color 0.3s ease;
+}
+
+
+
